@@ -63,29 +63,39 @@ export function Studio() {
     setElapsed(0)
     setStage(0)
 
-    try {
-      await sleep(450)
-      const spec = parsePrompt(description, length)
+       try {
+      setStage(0)
+      await sleep(300)
 
       setStage(1)
-      await sleep(650)
+      const spec = parsePrompt(description, length)
+      await sleep(300)
 
       setStage(2)
-      // Yield to the browser so the loading UI paints before the render blocks.
-      await sleep(50)
-      const buffer = await renderTrack(spec)
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: description, duration: length }),
+      })
+
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Generation failed')
+      }
+
+      const audioUrl = Array.isArray(data.audioUrl) ? data.audioUrl[0] : data.audioUrl
 
       setStage(3)
-      const blob = encodeWav(buffer)
+      const audioRes = await fetch(audioUrl)
+      const arrayBuffer = await audioRes.arrayBuffer()
+      const audioCtx = new AudioContext()
+      const buffer = await audioCtx.decodeAudioData(arrayBuffer)
       const peaks = extractPeaks(buffer)
-      const url = URL.createObjectURL(blob)
-      urlsRef.current.push(url)
-      await sleep(500)
 
       const next: Track = {
-        id: `${spec.seed}-${Date.now()}`,
+        id: `${Date.now()}`,
         prompt: description,
-        url,
+        url: audioUrl,
         peaks,
         duration: buffer.duration,
         genre: spec.genre,
