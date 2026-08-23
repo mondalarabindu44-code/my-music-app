@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* near-black with a blue cast */
+  --background: oklch(0.16 0.028 274);
+  --foreground: oklch(0.96 0.008 280);
+
+  --card: oklch(0.21 0.032 275);
+  --card-foreground: oklch(0.96 0.008 280);
+  --popover: oklch(0.21 0.032 275);
+  --popover-foreground: oklch(0.96 0.008 280);
+
+  /* violet */
+  --primary: oklch(0.62 0.22 295);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* electric blue accent */
+  --accent: oklch(0.68 0.17 250);
+  --accent-foreground: oklch(0.15 0.03 275);
+
+  --secondary: oklch(0.26 0.035 276);
+  --secondary-foreground: oklch(0.96 0.008 280);
+  --muted: oklch(0.25 0.03 276);
+  --muted-foreground: oklch(0.7 0.03 280);
+
+  --destructive: oklch(0.63 0.2 20);
+  --border: oklch(0.99 0 0 / 12%);
+  --input: oklch(0.99 0 0 / 14%);
+  --ring: oklch(0.62 0.22 295);
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent),
+    var(--color-primary) 55%,
+    oklch(0.78 0.14 320)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* soft aurora backdrop */
+@utility aurora {
+  background-image:
+    radial-gradient(
+      60rem 34rem at 15% -10%,
+      oklch(0.62 0.22 295 / 0.28),
+      transparent 65%
+    ),
+    radial-gradient(
+      52rem 30rem at 88% 0%,
+      oklch(0.68 0.17 250 / 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      44rem 40rem at 50% 110%,
+      oklch(0.6 0.19 320 / 0.16),
+      transparent 65%
+    );
+}
